@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Word Hunt 6/7</title>
+<style>
+:root{--navy:#19264a;--blue:#4e78ef;--cyan:#72d8e8;--gold:#ffd45e;--green:#45c99b;--bg:#101a36;--panel:#1b2a50}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,#304b88 0,transparent 32%),radial-gradient(circle at 90% 20%,#583f85 0,transparent 28%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f6f8ff}button,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:18px 18px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.5px;font-size:clamp(1.1rem,3vw,1.55rem)}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#ffce59,#ff8c7a);display:grid;place-items:center;font-size:25px;box-shadow:0 5px 0 #a95061}.actions{display:flex;gap:7px;flex-wrap:wrap}.topbtn{border:1px solid #52658e;background:#26385f;color:#fff;border-radius:12px;padding:9px 12px;font-weight:800}
+.hero{text-align:center;margin:10px 0 20px}.eyebrow{color:#83e3ef;font-size:.78rem;letter-spacing:3px;font-weight:1000}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:6px 0;text-shadow:0 4px 0 #263c70}.hero h1 span{color:var(--gold)}.hero p{margin:8px 0 0;color:#bdc9e8}
+.panel{background:linear-gradient(160deg,#22345f,#192747);border:1px solid #3a507e;border-radius:22px;padding:19px;box-shadow:0 12px 35px #070e24aa}.menu-screen{max-width:760px;margin:25px auto 0;text-align:center;padding:clamp(20px,5vw,42px)}.menu-art{font-size:clamp(3rem,10vw,6rem);margin:4px 0 12px;filter:drop-shadow(0 8px 5px #080f26)}.menu-screen h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:5px 0;color:#ffdc75}.menu-screen p{color:#c2d0ef;line-height:1.6}.menu-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:24px auto;max-width:560px}.option{background:#142342;border:1px solid #425a89;border-radius:15px;padding:13px}.option label{display:block;font-weight:900;margin-bottom:7px;color:#9de8ed}.option select{width:100%;background:#293e68;color:white;border:1px solid #6179a5;border-radius:10px;padding:10px}.mainbtn:disabled{opacity:.7;cursor:wait}.mainbtn{border:0;border-radius:14px;padding:14px 30px;font-weight:1000;font-size:1.08rem;background:linear-gradient(135deg,#ffdc70,#ff9e5d);color:#392a40;box-shadow:0 5px 0 #a96549}.subbtn{border:1px solid #536b9c;background:#304774;color:white;border-radius:12px;padding:10px 16px;font-weight:850}.menu-foot{font-size:.8rem;color:#90a4cc;margin-top:18px}
+#gameScreen{display:none}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}.badge{border-radius:99px;background:#314977;color:#c9eaff;padding:7px 12px;font-weight:900;font-size:.83rem}.stats{display:flex;gap:7px}.stat{background:#14213f;border:1px solid #3b4f79;padding:7px 11px;border-radius:12px;font-weight:900;font-variant-numeric:tabular-nums}.progress{height:7px;background:#101b36;border-radius:10px;overflow:hidden;margin:0 0 15px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#59d9e7,#a5f0c9);transition:width .3s}
+.playarea{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px;align-items:start}.gridbox{background:#101d3a;border:1px solid #405783;border-radius:17px;padding:10px;touch-action:none;user-select:none;overflow:auto;max-height:78vh}.letters{display:grid;gap:3px;aspect-ratio:1/1;width:100%;min-width:0;max-width:900px;margin:auto}.cell{border:1px solid #3b527f;border-radius:7px;background:linear-gradient(145deg,#2a416f,#20345c);color:#f4f7ff;font-weight:1000;font-size:clamp(.62rem,1.8vw,1.05rem);padding:0;display:grid;place-items:center;min-width:0;min-height:0;touch-action:none;user-select:none}.cell.selected{background:#72d8e8;color:#102747;border:2px solid #d7fbff;box-shadow:0 0 0 2px #72d8e866,0 0 14px #72d8e8aa;transform:scale(.96)}.cell.found{background:linear-gradient(145deg,#42d4a2,#1da77f);color:#092d35;border-color:#a2ffe0;box-shadow:0 0 10px #40d9a477}/* ไม่แสดงสีแดงเมื่อเลือกคำไม่ถูกต้อง */
+.words-panel{background:#152342;border:1px solid #3a507a;border-radius:16px;padding:12px}.words-title{font-weight:1000;margin:0 0 9px;display:flex;justify-content:space-between;align-items:center}.wordlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:460px;overflow:auto}.worditem{border:1px solid #3a4e78;border-radius:9px;padding:7px 5px;background:#22365f;color:#eaf1ff;font-size:.76rem;font-weight:850;text-align:center;letter-spacing:.3px}.worditem.found{color:#8cf0c8;text-decoration:line-through;background:#153e45;border-color:#2f997c}.hintbox{margin-top:10px;border-radius:12px;background:#263b65;padding:10px;color:#d8e4ff;font-size:.83rem;line-height:1.5;min-height:60px}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:10px 15px;font-weight:950}.primary{background:linear-gradient(135deg,#ffd969,#ffae57);color:#382b42;box-shadow:0 4px 0 #a96a48}.secondary{background:#314a79;color:#fff;border:1px solid #536c9d}
+.overlay{position:fixed;inset:0;background:#071027dd;display:none;place-items:center;padding:18px;z-index:10}.dialog{max-width:470px;width:100%;background:#20345d;border:1px solid #6179a7;border-radius:22px;padding:22px;text-align:center;box-shadow:0 20px 70px #0009}.dialog h2{margin:0 0 8px;color:#ffdc75}.dialog p{color:#d3def7;line-height:1.6}.learnword{font-size:2rem;font-weight:1000;color:#8ff0ce;letter-spacing:3px}.learnpron{font-size:1.05rem;color:#ffdc75;margin:6px 0}.learnmeaning{font-size:1.15rem;font-weight:850}.dialog .btn{margin-top:14px}.footer{text-align:center;color:#8294bb;font-size:.78rem;margin-top:17px}
+@media(max-width:800px){.playarea{grid-template-columns:minmax(0,1fr) 210px}}@media(max-width:580px){.gridbox{max-height:70vh}.letters{min-width:0}.wrap{padding:12px 9px 25px}.top{align-items:flex-start}.actions{justify-content:flex-end}.topbtn{font-size:.75rem;padding:8px}.menu-options{grid-template-columns:1fr}.playarea{grid-template-columns:1fr}.words-panel{order:-1}.wordlist{grid-template-columns:repeat(3,1fr);max-height:150px}.gridbox{padding:6px}.letters{gap:2px}.cell{border-radius:4px;font-size:clamp(.55rem,3vw,.9rem)}.panel{padding:12px}.stats{width:100%;justify-content:space-between}.hero{margin:8px 0 14px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">🔎</div><span>WORD HUNT <small style="color:#7ce0e8;font-size:.55em">6/7</small></span></div><div class="actions"><button class="topbtn" id="music">🎵 เพลง: ปิด</button><button class="topbtn" id="sound">🔊 เสียง</button></div></header>
+<section class="hero"><div class="eyebrow">THE HIDDEN WORD CHALLENGE</div><h1>WORD <span>HUNT!</span></h1><p>ค้นหาคำศัพท์ที่ซ่อนอยู่ให้ครบ ก่อนหมดเวลา!</p></section>
+<section id="menuScreen" class="panel menu-screen">
+ <div class="menu-art">🧩🔤</div><div class="eyebrow">WELCOME TO WORD HUNT</div><h2>กลุ่ม3ตัวบาท 6/7</h2><p>นายอานันท์ นายระพัพัฒน์ นายจิรภัทร<br>เลือกความยากและจำนวนคำก่อนเริ่มเกม ทุกคำที่แสดงในรายการ จะถูกซ่อนอยู่ในตารางทั้งหมด!</p>
+ <div class="menu-options">
+  <div class="option"><label for="difficulty">🎯 ระดับความยาก</label><select id="difficulty"><option value="easy">🐣 ง่าย — Easy</option><option value="medium">🦊 ปานกลาง — Medium</option><option value="hard">🦁 ยาก — Hard</option></select></div>
+  <div class="option"><label>📚 จำนวนคำศัพท์</label><div id="wordAmountInfo" style="padding:10px;background:#293e68;border:1px solid #6179a5;border-radius:10px;font-weight:900">ง่าย 12 คำ • ปานกลาง 32 คำ • ยาก 60 คำ</div></div>
+  <div class="option"><label for="category">🗂️ หมวดคำศัพท์</label><select id="category"><option value="mixed">รวมทุกหมวด</option><option value="animals">สัตว์</option><option value="food">อาหาร</option><option value="nature">ธรรมชาติ</option><option value="things">สิ่งของ</option></select></div>
+  <div class="option"><label for="timeSetting">⏱️ เวลาในการเล่น</label><select id="timeSetting"><option value="120">2 นาที</option><option value="180" selected>3 นาที</option><option value="300">5 นาที</option><option value="0">ไม่จำกัดเวลา</option></select></div>
+ </div>
+ <button class="mainbtn" id="startGame">▶ START GAME</button><div class="menu-foot">จำนวนคำและขนาดตารางจะปรับตามระดับความยากโดยอัตโนมัติ • ลากเป็นเส้นตรง แนวนอน แนวตั้ง หรือแนวทแยง</div>
+</section>
+<section id="gameScreen" class="panel">
+ <div class="gamebar"><span class="badge" id="levelName">🐣 EASY MODE</span><div class="stats"><span class="stat">⭐ <span id="score">0</span></span><span class="stat">⏱ <span id="time">03:00</span></span><span class="stat">🎯 <span id="count">0/12</span></span></div></div>
+ <div class="progress"><span id="bar"></span></div>
+ <div class="playarea"><div class="gridbox"><div class="letters" id="grid"></div></div><aside class="words-panel"><div class="words-title">📝 FIND THESE! <span id="wordCount">0/12</span></div><div class="wordlist" id="wordlist"></div><div class="hintbox" id="hint">💡 ลากผ่านตัวอักษรเพื่อค้นหาคำที่ซ่อนอยู่</div><div class="controls"><button class="btn secondary" id="hintBtn">💡 คำใบ้</button></div></aside></div>
+ <div class="controls"><button class="btn primary" id="pause">⏸ พักเกม</button><button class="btn secondary" id="backMenu">☰ เมนูหลัก</button><button class="btn secondary" id="restart">↻ เริ่มด่านใหม่</button></div>
+</section><div class="footer">WORD HUNT 6/7 • LEARN ENGLISH BY PLAYING</div></div>
+<div class="overlay" id="modal"><div class="dialog"><h2 id="modalTitle">เจอคำศัพท์แล้ว!</h2><div class="learnword" id="learnWord">APPLE</div><div class="learnpron" id="learnPron">แอพ-เพิล</div><div class="learnmeaning" id="learnMeaning">แอปเปิล</div><p id="modalText">คำใบ้</p><button class="btn primary" id="modalBtn">เล่นต่อ ➜</button></div></div>
+<script>
+const bank=[
+['CAT','แมว','แคท','สัตว์เลี้ยงที่ร้องเหมียว','animals'],['DOG','สุนัข','ด็อก','สัตว์เลี้ยงที่ชอบเห่า','animals'],['LION','สิงโต','ไล-เอิน','เจ้าป่าแผงคอใหญ่','animals'],['BEAR','หมี','แบร์','สัตว์ตัวใหญ่ที่ชอบกินน้ำผึ้ง','animals'],['FROG','กบ','ฟร็อก','สัตว์ที่กระโดดและร้องอ๊บ ๆ','animals'],['FISH','ปลา','ฟิช','สัตว์ที่อาศัยอยู่ในน้ำ','animals'],['BIRD','นก','เบิร์ด','สัตว์มีปีกและบินได้','animals'],['DUCK','เป็ด','ดัค','สัตว์ปีกที่ร้องก้าบ ๆ','animals'],['TIGER','เสือ','ไท-เกอร์','สัตว์ป่าลายพาดกลอน','animals'],['SHEEP','แกะ','ชีพ','สัตว์ขนฟูที่ร้องแบ๊ะ','animals'],['HORSE','ม้า','ฮอร์ส','สัตว์ที่คนขี่ได้','animals'],['MOUSE','หนู','เมาส์','สัตว์ตัวเล็กมีหางยาว','animals'],['PANDA','แพนด้า','แพน-ดา','หมีขาวดำที่ชอบกินไผ่','animals'],['ZEBRA','ม้าลาย','ซี-บรา','สัตว์ที่มีลายขาวดำ','animals'],['MONKEY','ลิง','มัง-คี','สัตว์ที่ชอบปีนต้นไม้','animals'],['RABBIT','กระต่าย','แรบ-บิท','สัตว์หูยาวชอบกินแครอต','animals'],['APPLE','แอปเปิล','แอพ-เพิล','ผลไม้กรอบสีแดงหรือเขียว','food'],['BREAD','ขนมปัง','เบรด','อาหารที่ทำจากแป้งและอบ','food'],['PIZZA','พิซซ่า','พีต-ซะ','อาหารแป้งกลมหน้าเนยแข็ง','food'],['MANGO','มะม่วง','แมง-โก','ผลไม้เมืองร้อนรสหวาน','food'],['GRAPE','องุ่น','เกรพ','ผลไม้ลูกเล็กออกเป็นพวง','food'],['LEMON','มะนาว','เลม-เมิน','ผลไม้รสเปรี้ยวสีเหลือง','food'],['CANDY','ลูกอม','แคน-ดี','ขนมหวานชิ้นเล็ก','food'],['CAKE','เค้ก','เค้ก','ขนมหวานที่มักมีในวันเกิด','food'],['JUICE','น้ำผลไม้','จูซ','เครื่องดื่มที่คั้นจากผลไม้','food'],['MILK','นม','มิลค์','เครื่องดื่มสีขาวจากวัว','food'],['RICE','ข้าว','ไรซ์','อาหารหลักที่หลายคนกินทุกวัน','food'],['EGG','ไข่','เอ็ก','อาหารที่แม่ไก่ออกมา','food'],['HONEY','น้ำผึ้ง','ฮัน-นี','ของหวานที่ผึ้งผลิต','food'],['CARROT','แครอต','แค-เริท','ผักสีส้มที่กระต่ายชอบ','food'],['SUN','ดวงอาทิตย์','ซัน','สิ่งที่ส่องแสงตอนกลางวัน','nature'],['MOON','ดวงจันทร์','มูน','สิ่งที่เห็นส่องแสงในเวลากลางคืน','nature'],['STAR','ดาว','สตาร์','จุดสว่างบนท้องฟ้ายามคืน','nature'],['CLOUD','เมฆ','คลาวด์','ก้อนสีขาวหรือเทาบนฟ้า','nature'],['RAIN','ฝน','เรน','หยดน้ำที่ตกจากท้องฟ้า','nature'],['SNOW','หิมะ','สโนว์','เกล็ดน้ำแข็งสีขาวที่ตกจากฟ้า','nature'],['RIVER','แม่น้ำ','ริ-เวอร์','ทางน้ำธรรมชาติขนาดใหญ่','nature'],['OCEAN','มหาสมุทร','โอ-เชิน','ทะเลกว้างใหญ่ไพศาล','nature'],['TREE','ต้นไม้','ทรี','พืชที่มีลำต้นและกิ่งก้าน','nature'],['FLOWER','ดอกไม้','ฟลาว-เออร์','ส่วนสวยงามและมีกลิ่นหอมของพืช','nature'],['MOUNTAIN','ภูเขา','เมาน์-เทิน','พื้นที่สูงใหญ่ตามธรรมชาติ','nature'],['RAINBOW','สายรุ้ง','เรน-โบว์','แถบสีสวยหลังฝนตก','nature'],['PEN','ปากกา','เพ็น','ของใช้สำหรับเขียน','things'],['BOOK','หนังสือ','บุ๊ก','สิ่งที่มีหน้ากระดาษให้อ่าน','things'],['BAG','กระเป๋า','แบ็ก','ของใช้สำหรับใส่สิ่งของ','things'],['CUP','ถ้วย','คัพ','ภาชนะสำหรับใส่น้ำ','things'],['CHAIR','เก้าอี้','แชร์','สิ่งที่ใช้สำหรับนั่ง','things'],['TABLE','โต๊ะ','เท-เบิล','เฟอร์นิเจอร์ที่มีพื้นราบ','things'],['CLOCK','นาฬิกา','คลอค','สิ่งที่ใช้บอกเวลา','things'],['PHONE','โทรศัพท์','โฟน','อุปกรณ์ที่ใช้ติดต่อสื่อสาร','things'],['SHOES','รองเท้า','ชูซ','สิ่งที่สวมใส่เท้า','things'],['HOUSE','บ้าน','เฮาส์','สถานที่ที่เราอาศัยอยู่','things'],['PENCIL','ดินสอ','เพ็น-ซิล','เครื่องเขียนไส้ графит','things'],['WINDOW','หน้าต่าง','วิน-โดว์','ช่องรับแสงและลมในบ้าน','things'],['SCHOOL','โรงเรียน','สกูล','สถานที่สำหรับเรียนหนังสือ','things'],['BOTTLE','ขวด','บอท-เทิล','ภาชนะทรงสูงสำหรับใส่น้ำ','things'],
+['ANT','มด','แอนท์','แมลงตัวเล็กที่อยู่รวมกันเป็นรัง','animals'],['BEE','ผึ้ง','บี','แมลงที่บินเก็บน้ำหวาน','animals'],['PIG','หมู','พิก','สัตว์เลี้ยงที่ร้องอู๊ด ๆ','animals'],['COW','วัว','คาว','สัตว์ที่ให้น้ำนม','animals'],['GOAT','แพะ','โกท','สัตว์เลี้ยงที่มีเขา','animals'],['DEER','กวาง','เดียร์','สัตว์ป่าขายาวมีเขา','animals'],['WOLF','หมาป่า','วูล์ฟ','สัตว์ป่าที่คล้ายสุนัข','animals'],['FOX','สุนัขจิ้งจอก','ฟ็อกซ์','สัตว์ป่าหางฟู','animals'],['SNAKE','งู','สเนค','สัตว์เลื้อยคลานไม่มีขา','animals'],['SHARK','ฉลาม','ชาร์ก','ปลาทะเลขนาดใหญ่มีฟันแหลม','animals'],['WHALE','วาฬ','เวล','สัตว์ทะเลขนาดใหญ่มาก','animals'],['SNAIL','หอยทาก','สเนล','สัตว์ตัวเล็กที่มีเปลือกบนหลัง','animals'],['KOALA','โคอาลา','โค-อา-ลา','สัตว์ออสเตรเลียที่ชอบกินใบยูคาลิปตัส','animals'],['CAMEL','อูฐ','แคม-เมิล','สัตว์ทะเลทรายที่มีโหนก','animals'],['OTTER','นาก','ออท-เทอร์','สัตว์ที่ว่ายน้ำเก่ง','animals'],['EAGLE','นกอินทรี','อี-เกิล','นกล่าเหยื่อที่บินสูง','animals'],['OWL','นกฮูก','เอาล์','นกที่มักออกหากินกลางคืน','animals'],['TURTLE','เต่า','เทอร์-เทิล','สัตว์ที่มีกระดองแข็ง','animals'],['PUPPY','ลูกสุนัข','พัพ-พี','สุนัขตัวน้อย','animals'],['KITTEN','ลูกแมว','คิท-เทิน','แมวตัวน้อย','animals'],
+['PEAR','ลูกแพร์','แพร์','ผลไม้เนื้อนุ่มรูปคล้ายระฆัง','food'],['PEACH','ลูกพีช','พีช','ผลไม้ผิวนุ่มมีเมล็ดแข็ง','food'],['PLUM','ลูกพลัม','พลัม','ผลไม้ลูกกลมสีม่วงหรือแดง','food'],['MELON','เมลอน','เมล-เลิน','ผลไม้เนื้อฉ่ำน้ำกลิ่นหอม','food'],['PAPAYA','มะละกอ','พะ-พาย-อะ','ผลไม้เนื้อสีส้ม','food'],['CHERRY','เชอร์รี','เชอ-รี','ผลไม้ลูกเล็กสีแดง','food'],['ORANGE','ส้ม','ออ-เรนจ์','ผลไม้รสหวานอมเปรี้ยว','food'],['POTATO','มันฝรั่ง','พะ-เท-โท','หัวพืชที่นำมาทอดเป็นเฟรนช์ฟรายส์','food'],['TOMATO','มะเขือเทศ','ทะ-เม-โท','ผลสีแดงที่ใช้ทำซอส','food'],['ONION','หัวหอม','อัน-เยิน','ผักที่ทำให้แสบตาเมื่อหั่น','food'],['CHEESE','ชีส','ชีซ','อาหารที่ทำจากนม','food'],['BUTTER','เนย','บัท-เทอร์','ผลิตภัณฑ์จากนมใช้ทาขนมปัง','food'],['NOODLE','ก๋วยเตี๋ยว','นู-เดิล','เส้นอาหารที่ต้มในน้ำร้อน','food'],['SOUP','ซุป','ซูพ','อาหารน้ำที่กินด้วยช้อน','food'],['SALAD','สลัด','แซล-เลิด','อาหารผักหรือผลไม้คลุกเข้าด้วยกัน','food'],['COOKIE','คุกกี้','คุก-กี','ขนมอบชิ้นเล็ก','food'],['DONUT','โดนัท','โด-นัท','ขนมวงกลมมีรูตรงกลาง','food'],['SUGAR','น้ำตาล','ชู-เกอร์','สิ่งให้รสหวาน','food'],['SALT','เกลือ','ซอลท์','เครื่องปรุงรสเค็ม','food'],['BEANS','ถั่ว','บีนส์','เมล็ดพืชที่นำมาทำอาหาร','food'],
+['WIND','ลม','วินด์','อากาศที่เคลื่อนที่','nature'],['FOG','หมอก','ฟ็อก','ละอองน้ำเล็ก ๆ ลอยใกล้พื้น','nature'],['STORM','พายุ','สตอร์ม','สภาพอากาศที่มีลมแรง','nature'],['THUNDER','ฟ้าร้อง','ธัน-เดอร์','เสียงดังที่เกิดระหว่างพายุ','nature'],['LIGHTNING','ฟ้าแลบ','ไลท์-นิง','แสงวาบบนท้องฟ้าขณะฝนตก','nature'],['BEACH','ชายหาด','บีช','พื้นที่ทรายริมทะเล','nature'],['ISLAND','เกาะ','ไอ-แลนด์','ผืนดินที่มีน้ำล้อมรอบ','nature'],['LAKE','ทะเลสาบ','เลค','แหล่งน้ำขนาดใหญ่บนแผ่นดิน','nature'],['FOREST','ป่า','ฟอ-เรสต์','พื้นที่ที่มีต้นไม้จำนวนมาก','nature'],['GRASS','หญ้า','กราส','พืชใบเล็กที่ขึ้นคลุมพื้นดิน','nature'],['LEAF','ใบไม้','ลีฟ','ส่วนสีเขียวของต้นไม้','nature'],['SEED','เมล็ด','ซีด','ส่วนของพืชที่งอกเป็นต้นใหม่ได้','nature'],['DESERT','ทะเลทราย','เดส-เสิร์ท','พื้นที่แห้งแล้งที่มีฝนน้อย','nature'],['VOLCANO','ภูเขาไฟ','วอล-เค-โน','ภูเขาที่อาจพ่นลาวาได้','nature'],['PLANET','ดาวเคราะห์','แพลน-เน็ต','วัตถุขนาดใหญ่ที่โคจรรอบดาวฤกษ์','nature'],['EARTH','โลก','เอิร์ธ','ดาวเคราะห์ที่เราอาศัยอยู่','nature'],['SPACE','อวกาศ','สเปซ','บริเวณกว้างใหญ่นอกโลก','nature'],['SUNRISE','พระอาทิตย์ขึ้น','ซัน-ไรซ์','ช่วงที่ดวงอาทิตย์เริ่มปรากฏ','nature'],['SUNSET','พระอาทิตย์ตก','ซัน-เซ็ต','ช่วงที่ดวงอาทิตย์ลับขอบฟ้า','nature'],['PETAL','กลีบดอกไม้','เพท-เทิล','ส่วนหนึ่งของดอกไม้','nature'],
+['KEY','กุญแจ','คี','สิ่งที่ใช้ไขแม่กุญแจ','things'],['DOOR','ประตู','ดอร์','สิ่งที่ใช้เข้าออกห้อง','things'],['LAMP','โคมไฟ','แลมพ์','สิ่งที่ให้แสงสว่าง','things'],['DESK','โต๊ะเขียนหนังสือ','เดสก์','โต๊ะสำหรับอ่านหรือเขียน','things'],['SOFA','โซฟา','โซ-ฟะ','ที่นั่งนุ่มสำหรับหลายคน','things'],['BED','เตียง','เบด','เฟอร์นิเจอร์สำหรับนอน','things'],['MIRROR','กระจก','มิ-เรอร์','สิ่งที่ใช้ส่องดูเงาตัวเอง','things'],['BRUSH','แปรง','บรัช','อุปกรณ์สำหรับหวีหรือขัด','things'],['COMB','หวี','โคม','อุปกรณ์ใช้จัดแต่งผม','things'],['TOWEL','ผ้าขนหนู','เทา-เอิล','ผ้าที่ใช้เช็ดตัวให้แห้ง','things'],['SOAP','สบู่','โซพ','สิ่งที่ใช้ทำความสะอาดร่างกาย','things'],['PLATE','จาน','เพลท','ภาชนะสำหรับใส่อาหาร','things'],['SPOON','ช้อน','สพูน','อุปกรณ์ใช้ตักอาหาร','things'],['FORK','ส้อม','ฟอร์ก','อุปกรณ์มีซี่ใช้จิ้มอาหาร','things'],['KNIFE','มีด','ไนฟ์','อุปกรณ์ใช้หั่นอาหาร','things'],['BROOM','ไม้กวาด','บรูม','อุปกรณ์ใช้กวาดพื้น','things'],['TOY','ของเล่น','ทอย','สิ่งที่เด็กใช้เล่น','things'],['BALL','ลูกบอล','บอล','อุปกรณ์ทรงกลมสำหรับเล่นกีฬา','things'],['KITE','ว่าว','ไคท์','ของเล่นที่ลอยบนท้องฟ้าด้วยลม','things'],['BIKE','จักรยาน','ไบค์','ยานพาหนะสองล้อ','things']
+];
+const $=id=>document.getElementById(id);let level='easy',targets=[],placements=[],found=new Set(),cells=[],size=10,score=0,timeLeft=180,timer=null,paused=false,dragging=false,startCell=null,path=[],soundOn=true,musicOn=false,musicTimer=null,audio=null,hintIndex=0,roundOver=false,selectedTime=180;
+const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+function rand(n){return Math.floor(Math.random()*n)}function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(){
+ level=$('difficulty').value;
+ const counts={easy:12,medium:32,hard:60};
+ const cat=$('category').value;
+ selectedTime=+$('timeSetting').value;
+ const boardSize={easy:8,medium:16,hard:24}[level];
+ let pool=bank.filter(w=>(cat==='mixed'||w[4]===cat)&&w[0].length<=boardSize);
+ const need=counts[level];
+ if(pool.length<need){
+   const extra=shuffle(bank.filter(w=>!pool.some(x=>x[0]===w[0])));
+   pool=pool.concat(extra);
+ }
+ targets=shuffle(pool).slice(0,need);
+ $('menuScreen').style.display='none';
+ $('gameScreen').style.display='block';
+ setupRound();
+}
+function setupRound(){
+ clearInterval(timer);paused=false;roundOver=false;found.clear();placements=[];hintIndex=0;score=0;
+ timeLeft=selectedTime||0;
+ size={easy:8,medium:16,hard:24}[level];
+ $('levelName').textContent={easy:'🐣 EASY MODE · 8×8 · 12 คำ',medium:'🦊 MEDIUM MODE · 16×16 · 32 คำ',hard:'🦁 HARD MODE · 24×24 · 60 คำ'}[level];
+ $('score').textContent='0';$('pause').textContent='⏸ พักเกม';
+ $('hint').textContent='💡 ลากเป็นเส้นตรงผ่านตัวอักษรเพื่อค้นหาคำที่ซ่อนอยู่';
+ makeGrid();renderWords();updateStats();updateTime();
+ if(selectedTime)timer=setInterval(tick,1000);
+}
+function makeGrid(){
+ // จำกัดเวลาสุ่มวางคำ เพื่อไม่ให้ Safari บน iPhone ค้างเมื่อเล่นด่านยาก
+ let matrix=null, success=false;
+ const ordered=[...targets].sort((a,b)=>b[0].length-a[0].length);
+ for(let attempt=0;attempt<8&&!success;attempt++){
+   matrix=Array.from({length:size},()=>Array(size).fill(''));
+   placements=[];
+   success=true;
+   for(const item of ordered){
+     const w=item[0];let placed=false;
+     for(let tries=0;tries<900&&!placed;tries++){
+       const [dr,dc]=dirs[rand(dirs.length)],r=rand(size),c=rand(size);
+       const er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
+       if(er<0||er>=size||ec<0||ec>=size)continue;
+       let ok=true;
+       for(let i=0;i<w.length;i++){
+         const existing=matrix[r+dr*i][c+dc*i];
+         if(existing&&existing!==w[i]){ok=false;break}
+       }
+       if(!ok)continue;
+       const coords=[];
+       for(let i=0;i<w.length;i++){matrix[r+dr*i][c+dc*i]=w[i];coords.push([r+dr*i,c+dc*i])}
+       placements.push({word:w,coords});placed=true;
+     }
+     if(!placed){success=false;break}
+   }
+ }
+ // ถ้าสุ่มวางไม่สำเร็จ ใช้วิธีเรียงคำแนวนอนที่รับประกันว่ามีตำแหน่งให้ทุกคำ
+ if(!success){
+   matrix=Array.from({length:size},()=>Array(size).fill(''));
+   placements=[];
+   let r=0,c=0;
+   for(const item of targets){
+     const w=item[0];
+     if(c+w.length>size){r++;c=0;}
+     if(r>=size) throw new Error('จำนวนคำมากเกินพื้นที่ตาราง');
+     const coords=[];
+     for(let i=0;i<w.length;i++){matrix[r][c+i]=w[i];coords.push([r,c+i]);}
+     placements.push({word:w,coords});
+     c+=w.length+1;
+   }
+ }
+ for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!matrix[r][c])matrix[r][c]='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[rand(26)];
+ cells=matrix;
+ $('grid').style.gridTemplateColumns=`repeat(${size},minmax(0,1fr))`;
+ $('grid').innerHTML='';
+ const fragment=document.createDocumentFragment();
+ matrix.forEach((row,r)=>row.forEach((letter,c)=>{
+   const b=document.createElement('button');b.type='button';b.className='cell';b.textContent=letter;b.dataset.r=r;b.dataset.c=c;
+   fragment.append(b);
+ }));
+ $('grid').append(fragment);
+}
+function renderWords(){$('wordlist').innerHTML='';targets.forEach(w=>{let b=document.createElement('button');b.className='worditem';b.textContent=w[0];b.dataset.word=w[0];b.onclick=()=>{if(found.has(w[0]))showWord(w[0])};$('wordlist').append(b)})}
+function updateStats(){$('count').textContent=found.size+'/'+targets.length;$('wordCount').textContent=found.size+'/'+targets.length;$('bar').style.width=(found.size/targets.length*100)+'%'}
+function updateTime(){$('time').textContent=selectedTime?String(Math.floor(timeLeft/60)).padStart(2,'0')+':'+String(timeLeft%60).padStart(2,'0'):'∞'}
+function tick(){if(paused||roundOver)return;timeLeft--;updateTime();if(timeLeft<=0){clearInterval(timer);endGame(false)}}
+function getCell(e){let el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains('cell')?el:null}function cellIndex(el){return [+el.dataset.r,+el.dataset.c]}
+function makePath(a,b){let dr=b[0]-a[0],dc=b[1]-a[1];if(dr===0&&dc===0)return[a];if(dr!==0&&dc!==0&&Math.abs(dr)!==Math.abs(dc))return null;if(dr===0)dc=Math.sign(dc);else if(dc===0)dr=Math.sign(dr);else{dr=Math.sign(dr);dc=Math.sign(dc)}let n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));return Array.from({length:n+1},(_,i)=>[a[0]+dr*i,a[1]+dc*i])}
+function paintPath(coords){document.querySelectorAll('.cell.selected').forEach(x=>x.classList.remove('selected'));coords?.forEach(([r,c])=>{let el=$('grid').children[r*size+c];if(el&&!el.classList.contains('found'))el.classList.add('selected')})}
+function onStart(e){if(roundOver||paused)return;let el=e.target.closest('.cell');if(!el)return;e.preventDefault();dragging=true;startCell=cellIndex(el);path=[startCell];paintPath(path);try{el.setPointerCapture(e.pointerId)}catch(_){}}
+function onMove(e){if(!dragging)return;e.preventDefault();let el=getCell(e);if(!el)return;let p=makePath(startCell,cellIndex(el));if(p){path=p;paintPath(path)}}
+function onEnd(){
+ if(!dragging)return;
+ dragging=false;
+ const str=path.map(([r,c])=>cells[r][c]).join('');
+ const rev=str.split('').reverse().join('');
+ const target=targets.find(w=>!found.has(w[0])&&(w[0]===str||w[0]===rev));
+ document.querySelectorAll('.cell.selected').forEach(x=>x.classList.remove('selected'));
+ if(target){
+   found.add(target[0]);
+   placements.find(p=>p.word===target[0]).coords.forEach(([r,c])=>$('grid').children[r*size+c].classList.add('found'));
+   document.querySelector(`[data-word="${target[0]}"]`)?.classList.add('found');
+   score+=100;$('score').textContent=score;updateStats();
+   playTone(700,.12);setTimeout(()=>playTone(900,.15),100);
+   showWord(target[0]);
+   if(found.size===targets.length){clearInterval(timer);setTimeout(()=>endGame(true),700)}
+ }
+ // ไม่แสดงแถบสีแดงเมื่อเลือกผิด เพียงยกเลิกไฮไลต์แล้วให้ลองใหม่
+ path=[];startCell=null;
+}
+$('grid').addEventListener('pointerdown',onStart);$('grid').addEventListener('pointermove',onMove);$('grid').addEventListener('pointerup',onEnd);$('grid').addEventListener('pointercancel',onEnd);
+function showWord(word){let w=targets.find(x=>x[0]===word);if(!w)return;$('modalTitle').textContent='เจอคำศัพท์แล้ว!';$('learnWord').textContent=w[0]+' '+({animals:'🐾',food:'🍎',nature:'🌈',things:'🎒'}[w[4]]);$('learnPron').textContent='🔊 คำอ่าน: '+w[2];$('learnMeaning').textContent='คำแปล: '+w[1];$('modalText').textContent='คำใบ้: '+w[3];$('modalBtn').textContent='เล่นต่อ ➜';$('modalBtn').onclick=()=>$('modal').style.display='none';$('modal').style.display='grid'}
+function endGame(win){if(roundOver)return;roundOver=true;clearInterval(timer);$('modalTitle').textContent=win?'🏆 YOU WIN!':'⏰ TIME UP!';$('learnWord').textContent=win?'เก่งมาก!':'หมดเวลาแล้ว';$('learnPron').textContent='คะแนนของคุณ: '+score+' แต้ม';$('learnMeaning').textContent='ค้นพบ '+found.size+' จาก '+targets.length+' คำ';$('modalText').textContent=win?'คุณค้นพบคำศัพท์ครบทุกคำแล้ว!':'ลองใหม่อีกครั้งเพื่อทำคะแนนให้ดีกว่าเดิม';$('modalBtn').textContent='กลับเมนูหลัก';$('modalBtn').onclick=backToMenu;$('modal').style.display='grid'}
+function backToMenu(){clearInterval(timer);$('modal').style.display='none';$('gameScreen').style.display='none';$('menuScreen').style.display='block'}
+function playTone(freq,duration){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function hint(){let remaining=targets.filter(w=>!found.has(w[0]));if(!remaining.length)return;let w=remaining[hintIndex++%remaining.length],pl=placements.find(p=>p.word===w[0]);$('hint').textContent='💡 '+w[3]+' • '+w[0].length+' ตัวอักษร';pl.coords.forEach(([r,c])=>{let el=$('grid').children[r*size+c];el.animate([{background:'#f6cf58',color:'#24304b'},{background:'#2a416f',color:'#fff'}],{duration:650})})}
+$('difficulty').addEventListener('change',()=>{$('wordAmountInfo').textContent={easy:'12 คำศัพท์ • ตาราง 8×8',medium:'32 คำศัพท์ • ตาราง 16×16',hard:'60 คำศัพท์ • ตาราง 24×24'}[$('difficulty').value]});
+$('startGame').addEventListener('click',()=>{
+  const btn=$('startGame');
+  if(btn.disabled)return;
+  btn.disabled=true;btn.textContent='กำลังเตรียมเกม...';
+  // แยกงานออกจาก event เพื่อให้ Safari แสดงสถานะก่อนสร้างตาราง
+  setTimeout(()=>{
+    try{startGame();}
+    catch(err){console.error(err);alert('เริ่มเกมไม่สำเร็จ กรุณากลับไปลองอีกครั้ง');}
+    finally{btn.disabled=false;btn.textContent='▶ START GAME';}
+  },30);
+ });$('hintBtn').onclick=hint;$('restart').onclick=setupRound;$('backMenu').onclick=backToMenu;
+$('pause').onclick=()=>{if(roundOver)return;paused=!paused;$('pause').textContent=paused?'▶ เล่นต่อ':'⏸ พักเกม';$('hint').textContent=paused?'เกมหยุดชั่วคราว กดเล่นต่อเมื่อพร้อม':'กลับมาเล่นกันต่อ!'};
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 เสียง':'🔇 เสียงปิด'};
+$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'🎵 เพลง: เปิด':'🎵 เพลง: ปิด';if(musicOn){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();let seq=[261.6,329.6,392,329.6,293.7,349.2,440,349.2],i=0;let play=()=>{if(!musicOn)return;let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=seq[i++%seq.length];g.gain.value=.012;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.26);musicTimer=setTimeout(play,360)};play()}catch(e){}}else clearTimeout(musicTimer)};
+</script></body></html>
